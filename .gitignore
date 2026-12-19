@@ -1,0 +1,11 @@
+client
+client.*
+*.bak
+*.log
+PROGRESS.md
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.idea/
+.vscode/
