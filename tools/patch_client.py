@@ -11,18 +11,21 @@ ORIGINAL_SHA256 = "fa63e0a735f7ccb794d8b4a67f1472111434c6389a5533ff80ec41481f315
 PATCH1_SHA256 = "cd25d165170a055af0b1160ec730d59855d5f6d7d4d8485032e2d702f48b008f"
 PATCH2_SHA256 = "6b53877b806a4822a930661ad20c7ebc58f52109bedcf363e05eff231f4683ed"
 PATCH3_SHA256 = "ce7e92838eb38eaff7287530efe4ba8003edbb0b3001b66f79c6006248193868"
-PATCHED_SHA256 = PATCH3_SHA256
+PATCH4_SHA256 = "cab53c0e1767d1db53b94260ae6be0e9f282ef412573b5a9001eacb00c9f676b"
+PATCHED_SHA256 = PATCH4_SHA256
 PATCH_BYTES = bytes.fromhex("00008012c0035fd6")
 PATCHES = (
     (0x2D7270, bytes.fromhex("ff8307d1fd7b01a9")),
     (0x232224, bytes.fromhex("ff430ed1fd7b00a9")),
     (0x2331C0, bytes.fromhex("ff4308d1fd7b01a9")),
+    (0x281614, bytes.fromhex("ff830bd1fd7b00a9")),
 )
 STATES = {
     ORIGINAL_SHA256: 0,
     PATCH1_SHA256: 1,
     PATCH2_SHA256: 2,
     PATCH3_SHA256: 3,
+    PATCH4_SHA256: 4,
 }
 
 
@@ -124,7 +127,7 @@ def restore_original(path, data, dry_run):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Применение и откат трёх патчей клиента QD_Q2"
+        description="Применение и откат патчей клиента QD_Q2"
     )
     parser.add_argument("--path", type=Path, default=Path("client"))
     parser.add_argument("--restore", action="store_true")
